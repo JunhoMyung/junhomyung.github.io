@@ -2,6 +2,21 @@ import Image from "next/image";
 import Link from "next/link";
 import NewsSection from "@/components/NewsSection";
 import CVSection from "@/components/CVSection";
+import publications from "@/data/publications.json";
+
+const ME = "Junho Myung";
+const MAX_AUTHORS = 6;
+
+/** Author list for a featured paper, looked up in publications.json and shortened for the home page. */
+function featuredAuthors(paperUrl: string): string[] {
+  const pub = publications.find((p) => p.paperUrl === paperUrl);
+  if (!pub) return [];
+  const all = pub.authors.split(", ");
+  if (all.length <= MAX_AUTHORS) return all;
+  const myIndex = all.findIndex((a) => a.startsWith(ME));
+  const shown = myIndex >= MAX_AUTHORS - 1 ? [...all.slice(0, 3), "…", all[myIndex]] : all.slice(0, MAX_AUTHORS - 1);
+  return [...shown, "et al."];
+}
 
 type Paper = {
   title: string;
@@ -283,6 +298,18 @@ export default function Home() {
                         >
                           {paper.title}
                         </a>
+                        <p className="text-xs text-gray-500 mt-1">
+                          {featuredAuthors(paper.paperUrl).map((author, i, list) => (
+                            <span key={i}>
+                              {author.startsWith(ME) ? (
+                                <strong className="font-medium text-gray-800">{author}</strong>
+                              ) : (
+                                author
+                              )}
+                              {i < list.length - 1 && (list[i + 1] === "et al." ? " " : ", ")}
+                            </span>
+                          ))}
+                        </p>
                         <p className="text-sm text-gray-400 mt-0.5">
                           {paper.venue}
                         </p>
