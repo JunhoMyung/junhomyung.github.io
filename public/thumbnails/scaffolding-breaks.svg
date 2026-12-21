@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" font-family="Inter, ui-sans-serif, system-ui, -apple-system, sans-serif">
+  <rect width="400" height="250" fill="#F9FAFB"/>
+
+  <!-- AI turn -->
+  <circle cx="32" cy="38" r="16" fill="#CCFBF1"/>
+  <text x="32" y="43" text-anchor="middle" font-size="12" font-weight="700" fill="#0F766E">AI</text>
+  <rect x="56" y="18" width="226" height="40" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="72" y="43" font-size="14" fill="#1F2937">Let's make a sentence!</text>
+
+  <!-- student turn -->
+  <rect x="200" y="70" width="144" height="40" rx="14" fill="#F0FDFA" stroke="#99F6E4" stroke-width="2"/>
+  <text x="272" y="95" text-anchor="middle" font-size="14" fill="#134E4A">I don't know</text>
+  <circle cx="368" cy="90" r="16" fill="#E5E7EB"/>
+  <circle cx="368" cy="85" r="5" fill="#9CA3AF"/>
+  <path d="M359 99 a9 7 0 0 1 18 0" fill="#9CA3AF"/>
+
+  <!-- AI turn -->
+  <circle cx="32" cy="142" r="16" fill="#CCFBF1"/>
+  <text x="32" y="147" text-anchor="middle" font-size="12" font-weight="700" fill="#0F766E">AI</text>
+  <rect x="56" y="122" width="206" height="40" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="72" y="147" font-size="14" fill="#1F2937">Step by step, then…</text>
+
+  <!-- breakdown -->
+  <rect x="120" y="182" width="224" height="44" rx="14" fill="#CCFBF1" stroke="#14B8A6" stroke-width="2"/>
+  <text x="232" y="209" text-anchor="middle" font-size="14" font-weight="700" fill="#134E4A">I SAID I DON'T KNOW!!</text>
+  <circle cx="368" cy="204" r="16" fill="#E5E7EB"/>
+  <circle cx="368" cy="199" r="5" fill="#9CA3AF"/>
+  <path d="M359 213 a9 7 0 0 1 18 0" fill="#9CA3AF"/>
+  <path d="M84 188 L 96 200 L 88 206 L 102 220" fill="none" stroke="#F43F5E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -9,10 +9,14 @@ type Paper = {
   paperUrl: string;
   projectUrl?: string;
   award?: string;
+  /** Path under /public, e.g. "/thumbnails/blend.png". Falls back to a venue placeholder. */
+  thumbnail?: string;
 };
 
 type ResearchTrack = {
   num: string;
+  /** Matches the accent color used in this track's thumbnails. */
+  accent: { num: string; hover: string };
   title: string;
   description: string;
   papers: Paper[];
@@ -21,6 +25,7 @@ type ResearchTrack = {
 const researchTracks: ResearchTrack[] = [
   {
     num: "01",
+    accent: { num: "text-indigo-500", hover: "hover:border-indigo-300" },
     title: "Culturally-Grounded LLM Evaluation",
     description:
       "Building benchmarks that capture everyday cultural knowledge across diverse languages and communities — asking whether LLMs know the world beyond the Western-centric web.",
@@ -33,6 +38,7 @@ const researchTracks: ResearchTrack[] = [
           "https://proceedings.neurips.cc/paper_files/paper/2024/hash/8eb88844dafefa92a26aaec9f3acad93-Abstract-Datasets_and_Benchmarks_Track.html",
         projectUrl: "https://junhomyung.github.io/BLEnD/",
         award: "Best Paper · C3NLP @ ACL 2024",
+        thumbnail: "/thumbnails/blend.svg",
       },
       {
         title:
@@ -40,11 +46,13 @@ const researchTracks: ResearchTrack[] = [
         venue: "NeurIPS Evaluations & Datasets 2026",
         paperUrl: "https://arxiv.org/abs/2605.26955",
         projectUrl: "https://jinjh0123.github.io/JuICE/",
+        thumbnail: "/thumbnails/juice.svg",
       }
     ],
   },
   {
     num: "02",
+    accent: { num: "text-amber-500", hover: "hover:border-amber-300" },
     title: "Bias, Values & LLM Alignment",
     description:
       "Probing whether LLMs reflect diverse human values — examining cross-cultural biases in hate speech annotation, motivational value modeling, and sensitivity to culturally contested topics.",
@@ -54,6 +62,7 @@ const researchTracks: ResearchTrack[] = [
           "Exploring Cross-Cultural Differences in English Hate Speech Annotations",
         venue: "NAACL 2024",
         paperUrl: "https://aclanthology.org/2024.naacl-long.236/",
+        thumbnail: "/thumbnails/crehate.svg",
         award: "Resource Award · NAACL 2024",
       },
       {
@@ -61,11 +70,13 @@ const researchTracks: ResearchTrack[] = [
           "Social Bias Benchmark for Generation: A Comparison of Generation and QA-Based Evaluations",
         venue: "ACL (findings) 2025",
         paperUrl: "https://aclanthology.org/2025.findings-acl.585/",
+        thumbnail: "/thumbnails/bbg.svg",
       },
     ],
   },
   {
     num: "03",
+    accent: { num: "text-teal-500", hover: "hover:border-teal-300" },
     title: "Real-World Impact of LLM Deployment",
     description:
       "Evaluating what happens when LLMs are deployed in live human contexts — surfacing unintended consequences and inequities that only emerge in practice, not in controlled benchmarks.",
@@ -77,11 +88,13 @@ const researchTracks: ResearchTrack[] = [
         paperUrl: "https://dl.acm.org/doi/10.1145/3772318.3791517",
         projectUrl: "https://scaffoldingbreaks.kixlab.org/",
         award: "Best Paper Award · CHI 2026",
+        thumbnail: "/thumbnails/scaffolding-breaks.svg",
       },
       {
         title: "RECIPE: How to Integrate ChatGPT into EFL Writing Education",
         venue: "ACM Learning @ Scale 2023 · Work in Progress",
         paperUrl: "https://dl.acm.org/doi/10.1145/3573051.3596200",
+        thumbnail: "/thumbnails/recipe.svg",
       },
     ],
   },
@@ -224,7 +237,7 @@ export default function Home() {
           <div className="space-y-12">
             {researchTracks.map((track) => (
               <div key={track.num} className="flex gap-6">
-                <span className="text-sm font-mono text-gray-300 pt-0.5 shrink-0 w-6">
+                <span className={`text-sm font-mono font-semibold pt-0.5 shrink-0 w-6 ${track.accent.num}`}>
                   {track.num}
                 </span>
                 <div className="flex-1 space-y-3">
@@ -234,9 +247,34 @@ export default function Home() {
                       {track.description}
                     </p>
                   </div>
-                  <div className="space-y-2.5 border-l border-gray-100 pl-4">
+                  <div className="space-y-4 pt-1">
                     {track.papers.map((paper) => (
-                      <div key={paper.title}>
+                      <div key={paper.title} className="flex flex-col sm:flex-row gap-3 sm:gap-4 sm:items-start">
+                        <a
+                          href={paper.projectUrl ?? paper.paperUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-hidden="true"
+                          tabIndex={-1}
+                          className={`relative shrink-0 w-full max-w-xs sm:w-52 aspect-[16/10] rounded-md border border-gray-200 bg-gray-50 overflow-hidden transition-colors ${track.accent.hover} ${
+                            paper.thumbnail ? "block" : "hidden sm:block"
+                          }`}
+                        >
+                          {paper.thumbnail ? (
+                            <Image
+                              src={paper.thumbnail}
+                              alt=""
+                              fill
+                              sizes="(min-width: 640px) 208px, 320px"
+                              className={paper.thumbnail.endsWith(".svg") ? "object-cover" : "object-contain p-1"}
+                            />
+                          ) : (
+                            <span className="absolute inset-0 flex items-center justify-center px-2 text-center text-[11px] font-mono text-gray-400 leading-tight">
+                              {paper.venue}
+                            </span>
+                          )}
+                        </a>
+                        <div className="min-w-0">
                         <a
                           href={paper.paperUrl}
                           target="_blank"
@@ -253,6 +291,7 @@ export default function Home() {
                             🏆 {paper.award}
                           </p>
                         )}
+                        </div>
                       </div>
                     ))}
                   </div>
