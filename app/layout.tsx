@@ -13,9 +13,26 @@ const lora = Lora({
   variable: "--font-lora",
 });
 
+const description =
+  "PhD student at KAIST working on human-centered evaluation of large language models: culturally-grounded benchmarks, cross-cultural bias and value alignment, and real-world LLM deployment.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://junhomyung.github.io"),
   title: "Junho Myung",
-  description: "PhD Student at KAIST UILab — NLP, multilingual AI, cross-cultural understanding",
+  description,
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Junho Myung",
+    title: "Junho Myung",
+    description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Junho Myung",
+    description,
+    creator: "@JunhoMyung_",
+  },
 };
 
 export default function RootLayout({
