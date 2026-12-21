@@ -1,5 +1,9 @@
 [
   {
+    "date": "Dec 6, 2026",
+    "content": "🇦🇺 Attending NeurIPS 2026 in Sydney to present <a href=\"https://arxiv.org/abs/2605.26955\" target=\"_blank\" rel=\"noopener noreferrer\">JuICE</a>."
+  },
+  {
     "date": "Apr 13, 2026",
     "content": "🇪🇸 Attending CHI 2026 to present <a href=\"https://scaffoldingbreaks.kixlab.org/\" target=\"_blank\" rel=\"noopener noreferrer\">When Scaffolding Breaks</a>."
   },
@@ -13,7 +17,7 @@
   },
   {
     "date": "Apr 24, 2025",
-    "content": "🏆 <a href=\"https://aclanthology.org/2025.naacl-long.167/\" target=\"_blank\" rel=\"noopener noreferrer\">WORLDCUISINES</a> was shortlisted for the Best Theme Paper Award at NAACL 2025!"
+    "content": "🏆 <a href=\"https://aclanthology.org/2025.naacl-long.167/\" target=\"_blank\" rel=\"noopener noreferrer\">WORLDCUISINES</a> received the Best Theme Paper Award at NAACL 2025!"
   },
   {
     "date": "Dec 9, 2024",

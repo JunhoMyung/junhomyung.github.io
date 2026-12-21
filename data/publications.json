@@ -1,5 +1,16 @@
 [
   {
+    "title": "ML-IAM v1.0: Emulating Integrated Assessment Models with Machine Learning",
+    "authors": "Yen Shin, Changyoon Lee, Eunsu Kim, Junho Myung, Kiwoong Park, Jiheun Ha, Min-Young Choi, Bomi Kim, Hyun W. Ka, Jung-Hun Woo, Alice Oh, Haewon McJeon",
+    "venue": "Geoscientific Model Development",
+    "year": "2026",
+    "type": "Journal",
+    "paperUrl": "https://doi.org/10.5194/gmd-19-11999-2026",
+    "codeUrl": "https://github.com/YenShin1891/ml-iam",
+    "dataUrl": "",
+    "projectUrl": "https://mliam.dev/"
+  },
+  {
     "title": "JuICE: A Benchmark for Evaluating LLM-Judge in Identifying Cultural Errors",
     "authors": "Jiho Jin*, Junho Myung*, Juhyun Oh, Junyeong Park, Rifki Afina Putri, Sunipa Dev, Vinodkumar Prabhakaran, Alice Oh",
     "venue": "NeurIPS Evaluations and Datasets",
