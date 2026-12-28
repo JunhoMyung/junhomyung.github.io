@@ -9,6 +9,16 @@ const TYPES = ["All", "Conference", "Workshop, Demos & Posters", "Journal", "Pre
 
 const WORKSHOP_TYPES = new Set(["Workshop", "Work in Progress"]);
 
+const ME = "Junho Myung";
+
+/** First author, or co-first author (both the first author and I are marked with *). */
+function isFirstAuthor(pub: Publication): boolean {
+  const authors = pub.authors.split(", ");
+  if (authors[0].startsWith(ME)) return true;
+  const me = authors.find((a) => a.startsWith(ME));
+  return Boolean(me?.endsWith("*") && authors[0].endsWith("*"));
+}
+
 const linkClass = "flex items-center gap-1 text-xs px-2 py-0.5 rounded border border-gray-200 text-gray-500 hover:border-gray-400 hover:text-gray-800 transition-colors";
 
 function GitHubIcon() {
@@ -68,12 +78,14 @@ function Authors({ text }: { text: string }) {
 
 export default function PublicationsPage() {
   const [filter, setFilter] = useState<string>("All");
+  const [firstOnly, setFirstOnly] = useState(false);
 
-  const filtered = filter === "All"
+  const byType = filter === "All"
     ? publications
     : filter === "Workshop, Demos & Posters"
     ? publications.filter((p) => WORKSHOP_TYPES.has(p.type))
     : publications.filter((p) => p.type === filter);
+  const filtered = firstOnly ? byType.filter(isFirstAuthor) : byType;
 
   const byYear = filtered.reduce<Record<string, typeof filtered>>((acc, pub) => {
     (acc[pub.year] ??= []).push(pub);
@@ -99,7 +111,39 @@ export default function PublicationsPage() {
             {t}
           </button>
         ))}
+        <span className="w-px self-stretch bg-gray-200 mx-1" aria-hidden="true" />
+        <button
+          onClick={() => setFirstOnly((v) => !v)}
+          aria-pressed={firstOnly}
+          className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
+            firstOnly
+              ? "bg-gray-900 text-white border-gray-900"
+              : "bg-white text-gray-600 border-gray-200 hover:border-gray-400"
+          }`}
+        >
+          <span
+            className={`w-3 h-3 rounded-sm border flex items-center justify-center ${
+              firstOnly ? "border-white bg-white" : "border-gray-300"
+            }`}
+            aria-hidden="true"
+          >
+            {firstOnly && (
+              <svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="#111827" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M2.5 6.5 5 9l4.5-6" />
+              </svg>
+            )}
+          </span>
+          First author
+        </button>
       </div>
+
+      {firstOnly && (
+        <p className="text-xs text-gray-400 -mt-6 mb-10">Including co-first authorship (*).</p>
+      )}
+
+      {filtered.length === 0 && (
+        <p className="text-sm text-gray-400">No publications match these filters.</p>
+      )}
 
       <div className="space-y-12">
         {years.map((year) => (
