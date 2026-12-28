@@ -1,5 +1,16 @@
 [
   {
+    "title": "From Another Me to Someone Else's Companion: How Youth Author Relationships Through AI Characters",
+    "authors": "Sieun Kim, Junho Myung, Sohyun Park, Soohyun Cho, Taewan Kim, Hwajung Hong",
+    "venue": "CHI",
+    "year": "2027",
+    "type": "Conference",
+    "paperUrl": "https://arxiv.org/abs/2612.38879",
+    "codeUrl": "",
+    "dataUrl": "",
+    "projectUrl": ""
+  },
+  {
     "title": "ML-IAM v1.0: Emulating Integrated Assessment Models with Machine Learning",
     "authors": "Yen Shin, Changyoon Lee, Eunsu Kim, Junho Myung, Kiwoong Park, Jiheun Ha, Min-Young Choi, Bomi Kim, Hyun W. Ka, Jung-Hun Woo, Alice Oh, Haewon McJeon",
     "venue": "Geoscientific Model Development",
